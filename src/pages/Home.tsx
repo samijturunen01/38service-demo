@@ -43,7 +43,7 @@ export function Home() {
                 <ResponsiveImage
                   name="talvisailytys-halli"
                   alt="Moottoripyöriä riveissä talvisäilytyshallissa"
-                  sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, 100vw"
+                  sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
                   className="absolute inset-0"
                   imgClassName="h-full w-full object-cover"
                 />
@@ -81,7 +81,7 @@ export function Home() {
                 <ResponsiveImage
                   name="vuokrakelkat-lumella"
                   alt="Kaksi punaista Lynx-vuokrakelkkaa lumella liikerakennuksen edessä"
-                  sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw"
+                  sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
                   className="absolute inset-0"
                   imgClassName="h-full w-full object-cover object-[50%_80%]"
                 />
@@ -141,7 +141,7 @@ export function Home() {
               <ResponsiveImage
                 name="huollon-vastaanotto"
                 alt="Huollon vastaanottotiski 38 Service -logoineen korjaamon myymälässä"
-                sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, 100vw"
+                sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
                 className="absolute inset-0"
                 imgClassName="h-full w-full object-cover"
               />

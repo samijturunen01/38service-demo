@@ -142,6 +142,12 @@
 }
 
 @layer components {
+  /* Lazy pictures (ResponsiveImage): rendered and fetched only near the viewport. The picture is
+     absolutely positioned in a sized frame, so size containment cannot change the layout. */
+  .img-defer {
+    content-visibility: auto;
+  }
+
   /* Slanted race-plate buttons: the skew lives on a pseudo-element so focus outlines stay square. */
   .btn {
     position: relative;

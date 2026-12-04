@@ -92,7 +92,7 @@ export function TimingTower() {
             <ResponsiveImage
               name={s.hero.image}
               alt={s.hero.alt}
-              sizes="(min-width: 1280px) 440px, (min-width: 1024px) 55vw, 100vw"
+              sizes="(min-width: 1280px) 440px, (min-width: 1024px) 55vw, (min-width: 640px) calc(100vw - 7rem), calc(100vw - 4.5rem)"
               className="absolute inset-0"
               imgClassName="h-full w-full object-cover"
             />

@@ -41,7 +41,11 @@ export function ResponsiveImage({ name, alt, sizes, priority, className, imgClas
   const image = images[name as string]
   if (!image) throw new Error(`Unknown image "${String(name)}" – run npm run images`)
   return (
-    <picture className={className} style={style}>
+    // Lazy pictures get `img-defer` (content-visibility:auto, styles/index.css): Chrome then
+    // fetches them only when they come near the viewport instead of at start-up, so they do not
+    // compete with the LCP image. Every picture is `absolute inset-0` in a sized frame, so the
+    // containment never changes layout.
+    <picture className={priority ? className : `img-defer ${className ?? ''}`.trim()} style={style}>
       <source type="image/webp" srcSet={srcSetFor(name as string)} sizes={sizes} />
       <img
         src={asset(`images/${String(name)}-${image.fallback}.jpg`)}

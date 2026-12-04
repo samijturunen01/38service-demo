@@ -74,7 +74,7 @@ export function HomeHero() {
               name="mp-nostimet-rivi"
               priority
               alt="Moottoripyöriä huoltonostimilla 38 Servicen korjaamolla Joensuussa"
-              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 46vw, 100vw"
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 46vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
               className="absolute inset-0"
               imgClassName="h-full w-full object-cover"
             />
