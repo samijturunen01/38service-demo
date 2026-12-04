@@ -1,1 +1,284 @@
-{}
+{
+  "mp-nostimet-rivi": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "mp-nostimilla": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "korjaamo-kelkat": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "kelkka-diagnostiikka": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "iskunvaimentimet-fox": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "lynx-vuokrakelkka": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "talvisailytys-halli": {
+    "width": 1280,
+    "height": 1600,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "vuokrakelkat-lumella": {
+    "width": 1600,
+    "height": 1013,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "renkaat-varasto": {
+    "width": 1280,
+    "height": 1707,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "myymala-renkaat": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "kelkat-pihalla": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "monkija-nostimella": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "huoltoauto": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "bmw-r1200gs": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "mp-halli": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "harley-v-rod": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "huollon-vastaanotto": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "peramoottori-vene": {
+    "width": 1280,
+    "height": 1707,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "etujousitukset": {
+    "width": 1280,
+    "height": 1707,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "vesijetti-moottori": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "kelkka-purettuna": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "honda-vfr": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "ktm-enduro": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "noutoauto-ramppi": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "fallback": 720
+  },
+  "kahvikuppi": {
+    "width": 1280,
+    "height": 1280,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  }
+}

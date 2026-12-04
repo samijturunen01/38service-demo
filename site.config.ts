@@ -118,27 +118,27 @@ export const site = {
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    legalName: '38 Service Oy',
+    businessId: '3178378-1',
+    phone: '040 736 8799',
+    email: 'erno.kostamo@38service.fi',
+    address: { street: 'Kuurnankatu 13', postalCode: '80100', city: 'Joensuu', country: 'FI' },
+    areaServed: ['Joensuu'],
+    sameAs: ['https://www.facebook.com/38service'],
+    schemaType: 'MotorcycleRepair',
   },
   seo: {
     titleTemplate: '%s | 38 Service',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'images/og.jpg',
+    ogImageAlt: '38 Service – moottoripyörien, moottorikelkkojen ja iskunvaimentimien huolto Joensuussa',
   },
   forms: {
-    captchaAction: 'contact',
+    captchaAction: 'huoltopyynto',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-04',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +146,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['^saira-latin-wdth-normal', '^barlow-latin-400-normal'],
   },
 } satisfies SiteConfig as SiteConfig
