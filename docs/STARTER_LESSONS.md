@@ -3,7 +3,8 @@
 Speed-test findings from this project that apply to every future site. The goal: bake them into
 the Starter so future demos meet the Lighthouse targets (performance ≥ 90, LCP ≤ 2.5 s,
 TBT ≤ 200 ms, CLS ≤ 0.1) without a speed-test round.
-The Starter was NOT changed from this project: apply these deliberately.
+**Applied in Starter 2.2.0 (4.12.2026)** – see the Starter `CHANGELOG.md`. Item 5 (when to run the
+speed test) also needs `Prompt.md` §15.
 
 ## What actually cost points (Lighthouse mobile, simulated slow 4G)
 

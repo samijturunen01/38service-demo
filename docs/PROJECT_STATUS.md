@@ -59,17 +59,16 @@ transform/opacity intro, footer badge as cached `<img>`, hydration in `startTran
 the home LCP fix – `content-visibility:auto` on every lazy `<picture>` (`img-defer` in
 `ResponsiveImage`) plus phone `sizes` that match the real frame width.
 
-**Next task (user-approved 4.12.2026): apply `docs/STARTER_LESSONS.md` to
-`C:\VERKKOSIVUT\Starter`** – an explicit exception to "never touch the Starter", for those
-changes only. Goal: future demos need no speed-test rounds (user preference: no speed tests in
-demos; run one only at a real production launch).
+**Starter follow-up done:** the lessons are in Starter 2.2.0 (`C:\VERKKOSIVUT\Starter`, commit
+`d346621`, local – the Starter has no remote). Open: `Prompt.md` §15 still makes the speed test
+mandatory for every demo (user preference: no speed tests in demos).
 
 Windows: never edit files via PowerShell Get-Content/Set-Content (mojibake); use Node scripts or
 the Edit tool.
 
 ## Current phase
 
-Phase 21 – handed over; the Starter update is the follow-up task.
+Phase 21 – handed over; Starter 2.2.0 released with the speed lessons.
 
 ## Completed
 
@@ -92,7 +91,6 @@ Phase 21 – handed over; the Starter update is the follow-up task.
 ## Remaining
 
 - Customer confirmations (below).
-- Starter update from `docs/STARTER_LESSONS.md` (approved, not yet done).
 
 ## Design decisions
 
@@ -137,4 +135,4 @@ Deployed 4.12.2026 from `main` by `deploy.yml` (Pages source: GitHub Actions,
 
 ## Next recommended action
 
-Apply `docs/STARTER_LESSONS.md` to the Starter; collect the customer confirmations.
+Collect the customer confirmations.
