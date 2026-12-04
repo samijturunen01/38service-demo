@@ -10,7 +10,7 @@ import { BookLink } from '../components/ui'
  */
 export function MobileCallBar({ formOnPage, label = 'Varaa huolto' }: { formOnPage: boolean; label?: string }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-asphalt/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-asphalt px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="mx-auto grid max-w-xl grid-cols-2 gap-3">
         <PhoneLink phone={site.business.phone} location="mobile_bar" className="btn btn-line-light btn-sm w-full px-3 whitespace-nowrap">
           <Phone aria-hidden="true" className="size-5" />

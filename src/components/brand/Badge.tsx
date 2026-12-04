@@ -1,36 +1,41 @@
 import { BADGE } from './badge-paths'
 import { BRAND } from './wordmark-paths'
 
+const VIEWBOX = '-40 -40 1160 748'
+
+/** Colour layers bottom to top. The speed lines exist only for the intro (transparent otherwise). */
+const LAYERS = [
+  { name: 'dome', fill: '#fff', d: [BADGE.dome] },
+  { name: 'moto', fill: BRAND.ink, d: [BADGE.moto] },
+  { name: 'speed', fill: BRAND.red, d: ['M70 236h170l-12 22H58z', 'M30 300h196l-12 22H18z', 'M84 364h126l-12 22H72z'] },
+  { name: 'num', fill: BRAND.red, d: [BADGE.num] },
+  { name: 'service', fill: '#fff', d: [BADGE.service] },
+] as const
+
 /**
- * The authentic round-dome badge of 38 Service on its teal plate. Each colour layer is its own
- * element (badge-dome, badge-moto, badge-num, badge-service) so the homepage intro can assemble
- * it; outside the intro it is simply the finished logo. The speed lines exist only for the intro
- * (transparent otherwise).
+ * The authentic round-dome badge of 38 Service on its teal plate (the website's own logo, file:
+ * public/brand/38service-badge.svg). Each colour layer is its own stacked <svg> box with the full
+ * view box, so the homepage intro can assemble the badge with transform/opacity animations that
+ * run on the compositor (animating paths inside one SVG would repaint the whole logo on the main
+ * thread every frame). Outside the intro it is simply the finished logo.
  */
-export function Badge({ className, title, id = 'badge' }: { className?: string; title?: string; id?: string }) {
-  const titleId = `${id}-title`
+export function Badge({ className = '', title }: { className?: string; title?: string }) {
   return (
-    <svg
-      viewBox="-40 -40 1160 748"
-      className={className}
+    <div
+      className={`relative aspect-[1160/748] bg-teal ${className}`}
       role={title ? 'img' : undefined}
-      aria-labelledby={title ? titleId : undefined}
+      aria-label={title}
       aria-hidden={title ? undefined : true}
-      focusable="false"
     >
-      {title ? <title id={titleId}>{title}</title> : null}
-      <rect x="-40" y="-40" width="1160" height="748" fill={BRAND.teal} />
-      <g fillRule="evenodd">
-        <path className="badge-part badge-dome" fill="#fff" d={BADGE.dome} />
-        <path className="badge-part badge-moto" fill={BRAND.ink} d={BADGE.moto} />
-        <g className="badge-part badge-speed" fill={BRAND.red}>
-          <path d="M70 236h170l-12 22H58z" />
-          <path d="M30 300h196l-12 22H18z" />
-          <path d="M84 364h126l-12 22H72z" />
-        </g>
-        <path className="badge-part badge-num" fill={BRAND.red} d={BADGE.num} />
-        <path className="badge-part badge-service" fill="#fff" d={BADGE.service} />
-      </g>
-    </svg>
+      {LAYERS.map((layer) => (
+        <svg key={layer.name} viewBox={VIEWBOX} className={`badge-layer badge-${layer.name} absolute inset-0 h-full w-full`} aria-hidden="true" focusable="false">
+          <g fill={layer.fill} fillRule="evenodd">
+            {layer.d.map((d) => (
+              <path key={d.slice(0, 24)} d={d} />
+            ))}
+          </g>
+        </svg>
+      ))}
+    </div>
   )
 }

@@ -27,7 +27,7 @@ export function Header() {
   const menu = useDisclosure()
 
   return (
-    <header ref={header} className="sticky top-0 z-40 bg-white/95 shadow-[0_1px_0_var(--color-line)] backdrop-blur supports-[backdrop-filter]:bg-white/90">
+    <header ref={header} className="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--color-line)]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-[4.75rem]">
         <HomeLink className="-my-2 flex items-center py-2">
           <Wordmark className="h-6 w-auto sm:h-7 lg:h-[1.85rem]" />

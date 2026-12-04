@@ -4,8 +4,7 @@ import { EmailLink, ExternalLink, PhoneLink } from '../core/media/links'
 import { PrivacyLink } from '../core/privacy/PrivacyNotice'
 import { useMainNav } from '../core/routing/hooks'
 import { HomeLink, NavItemLink } from '../core/routing/links'
-import { site } from '../core/runtime'
-import { Badge } from '../components/brand/Badge'
+import { asset, site } from '../core/runtime'
 import { company } from '../data/company'
 import { services } from '../data/services'
 
@@ -20,7 +19,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-14 pb-10 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_0.8fr] lg:gap-10">
         <div className="max-w-sm">
           <HomeLink className="inline-block w-44 overflow-hidden rounded-md">
-            <Badge className="block h-auto w-full" />
+            {/* A cached file rather than 35 kB of inline SVG on every page; the link names it. */}
+            <img src={asset('brand/38service-badge.svg')} alt="" width={1160} height={748} loading="lazy" decoding="async" className="block h-auto w-full" />
           </HomeLink>
           <p className="mt-6 text-fog">
             Moottoripyörien, moottorikelkkojen, mönkijöiden ja vesikulkuneuvojen huolto ja korjaus sekä iskunvaimentimien erikoisosaaminen Joensuussa vuodesta{' '}

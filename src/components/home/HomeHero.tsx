@@ -94,7 +94,7 @@ export function HomeHero() {
             ref={badge}
             className="badge-plate absolute bottom-0 left-4 z-20 w-[52%] max-w-[19rem] overflow-hidden rounded-md shadow-[0_18px_40px_rgb(0_0_0/0.45)] ring-4 ring-asphalt sm:left-6 sm:w-[44%]"
           >
-            <Badge title="38 Service" id="hero-badge" className="block h-auto w-full" />
+            <Badge title="38 Service" className="block w-full" />
           </div>
         </div>
       </div>
