@@ -5,6 +5,7 @@
 import { Clock, MapPin, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { track } from '../core/analytics'
 import { ExternalLink, PhoneLink } from '../core/media/links'
 import { ResponsiveImage } from '../core/media/ResponsiveImage'
 import { site } from '../core/runtime'
@@ -205,7 +206,11 @@ export function ClosingCta({
                   {b.address.street}, {b.address.postalCode} {b.address.city}
                 </p>
                 <p className="mt-1 text-fog">Samassa rakennuksessa Harrasteosan kanssa.</p>
-                <ExternalLink href={company.directionsUrl} className="text-link mt-2 inline-block">
+                <ExternalLink
+                  href={company.directionsUrl}
+                  className="text-link mt-2 inline-block"
+                  onClick={() => track('directions_click', { location: 'closing_cta' })}
+                >
                   Katso reittiohjeet
                 </ExternalLink>
               </div>

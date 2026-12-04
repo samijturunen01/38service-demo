@@ -1,4 +1,5 @@
 import { Accessibility, Clock, ExternalLink as ExternalIcon, Mail, MapPin, Navigation, Phone } from 'lucide-react'
+import { track } from '../core/analytics'
 import { ClickToLoadEmbed } from '../core/media/ClickToLoadEmbed'
 import { EmailLink, ExternalLink, PhoneLink } from '../core/media/links'
 import { ResponsiveImage } from '../core/media/ResponsiveImage'
@@ -42,7 +43,11 @@ export function Contact() {
               <br />
               {b.address.postalCode} {b.address.city}
             </address>
-            <ExternalLink href={company.directionsUrl} className="text-link mt-2 inline-block">
+            <ExternalLink
+              href={company.directionsUrl}
+              className="text-link mt-2 inline-block"
+              onClick={() => track('directions_click', { location: 'contact_card' })}
+            >
               Katso reittiohjeet
             </ExternalLink>
           </li>
@@ -75,7 +80,11 @@ export function Contact() {
               Esteetön sisäänkäynti ja pysäköinti.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <ExternalLink href={company.directionsUrl} className="btn btn-race">
+              <ExternalLink
+                href={company.directionsUrl}
+                className="btn btn-race"
+                onClick={() => track('directions_click', { location: 'contact_map' })}
+              >
                 <Navigation aria-hidden="true" className="size-5" />
                 Katso reittiohjeet
               </ExternalLink>

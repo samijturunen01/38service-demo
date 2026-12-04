@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router'
+import { track } from '../../core/analytics'
 import { ctaClick } from '../../core/media/links'
 import { ResponsiveImage } from '../../core/media/ResponsiveImage'
 import { services } from '../../data/services'
@@ -47,7 +48,10 @@ export function TimingTower() {
                 aria-selected={selected}
                 aria-controls={`panel-${s.id}`}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i)
+                  track('service_interest', { service: s.id, location: 'home_tower' })
+                }}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={`group flex min-h-14 items-center gap-3 border-b border-white/[0.07] px-4 py-3 text-left transition-colors focus-visible:-outline-offset-4 ${
                   selected ? 'bg-carbon' : 'hover:bg-white/[0.04]'
