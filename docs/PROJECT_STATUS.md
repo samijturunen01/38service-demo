@@ -60,8 +60,8 @@ the home LCP fix – `content-visibility:auto` on every lazy `<picture>` (`img-d
 `ResponsiveImage`) plus phone `sizes` that match the real frame width.
 
 **Starter follow-up done:** the lessons are in Starter 2.2.0 (`C:\VERKKOSIVUT\Starter`, commit
-`d346621`, local – the Starter has no remote). Open: `Prompt.md` §15 still makes the speed test
-mandatory for every demo (user preference: no speed tests in demos).
+`d346621`, local – the Starter has no remote). `Prompt.md` §15 updated the same day: no speed tests;
+speed comes from the Starter rules and `npm run check`.
 
 Windows: never edit files via PowerShell Get-Content/Set-Content (mojibake); use Node scripts or
 the Edit tool.

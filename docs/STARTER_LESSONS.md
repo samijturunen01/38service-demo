@@ -3,8 +3,8 @@
 Speed-test findings from this project that apply to every future site. The goal: bake them into
 the Starter so future demos meet the Lighthouse targets (performance ≥ 90, LCP ≤ 2.5 s,
 TBT ≤ 200 ms, CLS ≤ 0.1) without a speed-test round.
-**Applied in Starter 2.2.0 (4.12.2026)** – see the Starter `CHANGELOG.md`. Item 5 (when to run the
-speed test) also needs `Prompt.md` §15.
+**Applied in Starter 2.2.0 (4.12.2026)** – see the Starter `CHANGELOG.md`. `Prompt.md` §15 now says:
+no speed tests at all (speed rules + `npm run check` instead).
 
 ## What actually cost points (Lighthouse mobile, simulated slow 4G)
 
@@ -34,8 +34,8 @@ remaining TBT came from rendering/raster work, not from script evaluation.
    - the bytes needed before LCP stay under a budget: HTML + CSS + entry JS + preloaded fonts +
      the priority image at 412 px × 1.75 (suggested ≤ 450 kB; 38 Service home ≈ 400 kB);
    - no `backdrop-filter` in the built CSS.
-5. Keep `npm run speedtest` for the final production launch only, with `--runs 1` on the home
-   page and one page per page type.
+5. No speed tests in the workflow (`Prompt.md` §15); `npm run speedtest` stays as an optional
+   tool.
 
 ## Measured result (local preview, Lighthouse 13.7 mobile)
 
