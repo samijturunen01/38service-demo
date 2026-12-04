@@ -45,95 +45,31 @@ round badge assembles layer by layer (CSS only, ~2 s, fresh home loads only, red
 never covers the H1 or CTAs; on phones the picture sits between the H1 and the text so the intro
 is seen in the first viewport).
 
-## ▶ RESUME HERE (session handover 4.12.2026)
+## ▶ RESUME HERE (handover 4.12.2026, evening)
 
-**State:** site deployed (commit `1c386e6`, CI + deploy green, live suite 153 passed). The live
-speed test FAILED the targets (performance ≥ 90, LCP ≤ 2.5 s, TBT ≤ 200 ms, CLS ≤ 0.1), so the
-work in progress is performance. **Local commit `WIP: performance` is NOT validated and NOT
-pushed** – run `npm run validate` before pushing (a push deploys).
+**State: project complete; awaiting customer confirmations.** Deployed from `main` (CI + deploy
+green), live suite 153 passed / 1 skipped, live speed test meets every target on all 7 pages
+(`docs/SPEED_TEST.md`: performance 98–100, LCP 0.90–2.33 s, TBT 0–38 ms, CLS 0).
+Customer report: `docs/REDESIGN_IMPROVEMENTS.pdf` (6 pages, A4 landscape), every page image
+inspected.
 
-Live results of the deployed build (Lighthouse mobile, 3 runs, median):
+**What fixed the speed** (details and Starter proposals: `docs/STARTER_LESSONS.md`): solid
+header/call bar (no backdrop blur), IntersectionObserver-only scroll reveal, layered badge SVG with
+transform/opacity intro, footer badge as cached `<img>`, hydration in `startTransition`, and –
+the home LCP fix – `content-visibility:auto` on every lazy `<picture>` (`img-defer` in
+`ResponsiveImage`) plus phone `sizes` that match the real frame width.
 
-| Page | Perf | LCP | TBT |
-|---|---|---|---|
-| / | 69 | 2.64 s | 1801 ms |
-| /palvelut | 80 | 1.17 s | 870 ms |
-| /palvelut/moottoripyorahuolto | 79 | 2.50 s | 722 ms |
-| /talvisailytys | 75 | 1.06 s | 1246 ms |
-| /kelkkavuokraus | 77 | 2.35 s | 878 ms |
-| /yritys | 88 | 2.44 s | 318 ms |
-| /yhteystiedot | 94 | 1.21 s | 270 ms |
+**Next task (user-approved 4.12.2026): apply `docs/STARTER_LESSONS.md` to
+`C:\VERKKOSIVUT\Starter`** – an explicit exception to "never touch the Starter", for those
+changes only. Goal: future demos need no speed-test rounds (user preference: no speed tests in
+demos; run one only at a real production launch).
 
-CLS 0 everywhere. `docs/SPEED_TEST.md` currently holds a LOCAL experiment run – regenerate it
-from the live site.
-
-**Causes found (main-thread traces in full Chromium new-headless, like the speed test):**
-1. A huge "Unattributable" task = `ProxyMain::Stop` → `ProxyImpl::FinishGLOnImplThread`: the
-   initial about:blank page's compositor is torn down ~1 s after navigation and `glFinish`
-   waits for the (software, SwiftShader) GPU to finish this page's raster backlog. Bigger
-   first render/raster = longer stall. This is most of the TBT variance.
-2. First rendering task ~125 ms real (layout ~60, text shaping ~55 – webfont swap, Saira
-   variable with many `font-stretch` values).
-3. Module evaluation ~36 ms real (445 kB single bundle, incl. 35 kB badge path strings).
-4. Hydration as one ~35 ms task. 5. Layout thrashing in `useReveal` (~66 ms).
-6. Intro: SVG child animations repainted the badge on the main thread every frame.
-7. `backdrop-blur` on header + mobile call bar (expensive blur raster).
-
-**Fixed in the WIP commit (uncommitted before; needs validate):** footer badge → cached
-`<img src=brand/38service-badge.svg>`; no backdrop-blur (solid header/call bar); `useReveal`
-uses only IntersectionObserver entries (no getBoundingClientRect); `Badge.tsx` = five stacked
-`<svg>` layers + intro CSS uses only transform/opacity with percentages converted to the full
-badge box (lamps glow via `::after` opacity); `main.tsx` hydrates inside `startTransition`
-(time-sliced). Local Lighthouse after these: /talvisailytys perf 91, TBT 383 (5 runs);
-home perf 63, TBT 1867 – home is still the problem.
-
-**Experiment:** `content-visibility:auto; contain-intrinsic-size:auto 900px` on
-`#main>*:not(:first-child), footer` → /talvisailytys perf 99, TBT 93; home perf 68, TBT 1436.
-Big win for subpages, but risky for hash jumps (`ScrollManager` uses smooth `scrollIntoView`
-to `#huoltopyynto`; sections above have placeholder heights; Safari has no scroll anchoring)
-and for back/forward scroll restore. If used: apply it only to sections AFTER the last hash
-target of a page (form `#huoltopyynto`, `#kartta`, `#arvostelut`) – or make the scroll land
-robustly – and test the "Pyydä huoltoaikaa" jump on every service page.
-
-**Next ideas for home:** route-level code splitting (React.lazy + `<Suspense fallback={null}>`
-around `<Outlet/>` in `src/layout/Layout.tsx`; keep Contact and ServicePage eager because hash
-links target them; Home, Services, WinterStorage, Rental, Company, Privacy, NotFound lazy);
-smaller home DOM / fewer images near the fold (lazy images within ~2500 px load at start);
-fewer `font-stretch` variants; possibly a lighter intro. Measure with
-`npm run speedtest -- --url http://127.0.0.1:4351/38service-demo/ --pages /,/talvisailytys --runs 5`
-against `npm run preview`, then on the live site.
-
-**After the targets are met (or if they cannot be met):**
-1. `npm run validate` → commit → push → wait for deploy (`gh run list --repo
-   samijturunen01/38service-demo`, check the conclusion, `gh run watch` exit code is not
-   reliable) → `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop
-   --project=mobile`.
-2. `npm run speedtest -- --pages /,/palvelut,/palvelut/moottoripyorahuolto,/talvisailytys,/kelkkavuokraus,/yritys,/yhteystiedot`
-   (prefix `MSYS_NO_PATHCONV=1` in Git Bash). Copy the table into
-   `docs/CONVERSION_MEASUREMENT.md` at the `<!-- SPEED-BASELINE -->` marker.
-3. `docs/REDESIGN_IMPROVEMENTS.md`: replace the placeholder `NOPEUS-TULOKSET` in the "Nopeus"
-   row. Numbers ONLY if every page meets every target (plain Finnish: score /100, seconds until
-   the main content is visible, no layout jumps; date, Google Lighthouse, phone settings with a
-   slowed mobile connection; test measurements, real visitors only after launch). Otherwise
-   describe the optimisations without numbers. Never quote the SEO score (demo noindex).
-4. Fix `docs/ASSET_PROVENANCE.md`: the logo sources are swapped – the badge was traced from
-   `38Service_valkoinen.jpg`, the wordmark from `38_paakuva.png` (see the header comment of
-   `src/components/brand/badge-paths.ts`).
-5. `npm run report:pdf`, open and inspect EVERY page PNG it lists (monochrome, table widths,
-   wrapping, no internal references); fix and regenerate until clean.
-6. Update this file, commit, push; final handover (Master Prompt §21) incl. the PDF path and its
-   QA result, live URL, repo URL, test results, items to confirm.
-
-Other open notes: CONVERSION_STRATEGY/MEASUREMENT, ASSET_PROVENANCE, IMAGE_REPLACEMENT_LIST,
-CONTENT_SOURCES and the Finnish customer report draft are written. Report facts were verified
-against the live 38service.fi on 4.12.2026 (no form, no tel:/mailto: links, 8/10 pages share one
-meta description, no privacy notice found, Facebook like-plugin iframe on the home page).
 Windows: never edit files via PowerShell Get-Content/Set-Content (mojibake); use Node scripts or
 the Edit tool.
 
 ## Current phase
 
-Phase 12–13 – deployed; performance optimisation in progress (see "Resume here").
+Phase 21 – handed over; the Starter update is the follow-up task.
 
 ## Completed
 
@@ -155,10 +91,8 @@ Phase 12–13 – deployed; performance optimisation in progress (see "Resume he
 
 ## Remaining
 
-- Speed test on the live site → `docs/SPEED_TEST.md`, baseline into
-  `docs/CONVERSION_MEASUREMENT.md`, numbers into the report only if every page meets the targets.
-- `docs/REDESIGN_IMPROVEMENTS.md` → `npm run report:pdf`, inspect every page image.
-- Final handover (Master Prompt §21).
+- Customer confirmations (below).
+- Starter update from `docs/STARTER_LESSONS.md` (approved, not yet done).
 
 ## Design decisions
 
@@ -175,9 +109,8 @@ Phase 12–13 – deployed; performance optimisation in progress (see "Resume he
 
 ## Known issues
 
-- Home HTML is large (~150 KB uncompressed) because all six timing-tower panels and the badge
-  SVG paths are prerendered. Acceptable if the speed targets are met; otherwise move the badge
-  paths to an external sprite.
+- Home HTML is large (~150 KB uncompressed: six prerendered timing-tower panels and the badge
+  paths). The speed targets are met, so it stays.
 
 ## Asset permissions
 
@@ -204,4 +137,4 @@ Deployed 4.12.2026 from `main` by `deploy.yml` (Pages source: GitHub Actions,
 
 ## Next recommended action
 
-Finish the speed test and the customer report PDF, then hand over.
+Apply `docs/STARTER_LESSONS.md` to the Starter; collect the customer confirmations.

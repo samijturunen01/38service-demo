@@ -58,8 +58,8 @@ design.
 
 | Asset | Source | How it was made | Used on | Rights status |
 |---|---|---|---|---|
-| Round badge (`src/components/brand/Badge.tsx`, `public/brand/38service-badge.svg`) | <https://asiakas.kotisivukone.com/files/38service.kotisivukone.com/38_paakuva.png> (current website); the same badge is the Facebook profile logo (renewed 29.10.2022) | Traced to SVG in colour layers (teal plate, dome, motorcycle, red "38", "Service"); shapes and colours unchanged | Footer, homepage intro (assembled layer by layer), Open Graph image | Company logo – authorised |
-| Horizontal wordmark (`src/components/brand/Wordmark.tsx`, `public/brand/38service-wordmark.svg`) | <https://asiakas.kotisivukone.com/files/38service.kotisivukone.com/38Service_valkoinen.jpg> (current website header logo) | Traced to SVG; red "38" + "SERVICE" | Header on every page | Company logo – authorised |
+| Round badge (`src/components/brand/Badge.tsx`, `public/brand/38service-badge.svg`) | <https://asiakas.kotisivukone.com/files/38service.kotisivukone.com/38Service_valkoinen.jpg> (current website); the same badge is the Facebook profile logo (renewed 29.10.2022) | Traced to SVG in colour layers (teal plate, dome, motorcycle, red "38", "Service"); shapes and colours unchanged | Footer, homepage intro (assembled layer by layer), Open Graph image | Company logo – authorised |
+| Horizontal wordmark (`src/components/brand/Wordmark.tsx`, `public/brand/38service-wordmark.svg`) | <https://asiakas.kotisivukone.com/files/38service.kotisivukone.com/38_paakuva.png> (current website) | Traced to SVG; red "38" + "SERVICE" | Header on every page | Company logo – authorised |
 | Favicon (`public/favicon.svg`) | The wordmark's red "38" | Cropped from the traced wordmark on a dark rounded square | Browser tab | Company logo – authorised |
 | Open Graph image (`public/images/og.jpg`) | `mp-nostimet-rivi` + the badge | `scripts/make-og.mjs` (1200 × 630, gradient + red bar) | Link previews | Company assets – authorised |
 

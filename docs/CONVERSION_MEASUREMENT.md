@@ -76,6 +76,20 @@ service without reading the messages.
 - **Speed (demo, Lighthouse mobile):** see the table below.
 
 <!-- SPEED-BASELINE -->
+Lab baseline, 4.12.2026, Google Lighthouse 13.7.0 on the live demo (mobile preset: simulated
+slow 4G, 4× CPU slowdown; median of 3 runs after a warm-up). Lab data only – real-visitor Core
+Web Vitals exist after launch. All pages meet the targets (performance ≥ 90, LCP ≤ 2.5 s,
+TBT ≤ 200 ms, CLS ≤ 0.1). Full table: `docs/SPEED_TEST.md`.
+
+| Page | Performance | LCP | TBT | CLS |
+|---|---|---|---|---|
+| `/` | 98 | 2.25 s | 21 ms | 0.000 |
+| `/palvelut` | 100 | 0.91 s | 0 ms | 0.000 |
+| `/palvelut/moottoripyorahuolto` | 98 | 2.33 s | 0 ms | 0.000 |
+| `/talvisailytys` | 100 | 1.05 s | 0 ms | 0.000 |
+| `/kelkkavuokraus` | 98 | 2.31 s | 0 ms | 0.000 |
+| `/yritys` | 98 | 2.32 s | 0 ms | 0.000 |
+| `/yhteystiedot` | 100 | 0.90 s | 38 ms | 0.000 |
 
 ## Future optimisation (test with real visitor data only)
 
